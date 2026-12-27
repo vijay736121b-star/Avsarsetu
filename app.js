@@ -14,7 +14,7 @@ const words = {
     qualification:"Qualification", age:"Age rule", category:"Reservation",
     experience:"Experience", type:"Employment", pay:"Pay / stipend",
     method:"How to apply", official:"Open official notice", expired:"Closed",
-    noOpen:"No currently verified open opportunities",
+    noOpen:"No currently verified open opportunities", noMatch:"No opportunities match these filters.",
     noOpenText:"We only show notices with a checked official source, a valid deadline and a recent verification. Please use the official source directory below.",
     stale:"Some notices need re-verification and are temporarily hidden.",
     loadError:"Opportunity data could not be loaded. Please retry when connected.",
@@ -28,7 +28,7 @@ const words = {
     qualification:"योग्यता", age:"आयु की शर्त", category:"आरक्षण",
     experience:"अनुभव", type:"नियुक्ति का प्रकार", pay:"वेतन / वजीफा",
     method:"आवेदन का तरीका", official:"आधिकारिक नोटिस खोलें", expired:"बंद",
-    noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं",
+    noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं", noMatch:"इन फ़िल्टरों से मेल खाता कोई अवसर नहीं मिला।",
     noOpenText:"हम केवल वही नोटिस दिखाते हैं जिनका आधिकारिक स्रोत, सही अंतिम तारीख और हाल का सत्यापन उपलब्ध हो। नीचे दिए आधिकारिक स्रोत देखें।",
     stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
     loadError:"अवसरों का डेटा लोड नहीं हुआ। इंटरनेट जुड़ने पर दोबारा प्रयास करें।",
@@ -140,7 +140,8 @@ function render() {
 
   $("empty").hidden = rows.length > 0;
   if (!rows.length) {
-    $("empty").querySelector("h3").textContent = loadFailed ? t.loadError : t.noOpen;
+    const hasFilters = Boolean(query || district !== "all" || kind !== "all");
+    $("empty").querySelector("h3").textContent = loadFailed ? t.loadError : (hasFilters ? t.noMatch : t.noOpen);
     $("empty").querySelector("p").textContent = staleCount ? t.stale : t.noOpenText;
   }
   const rule = document.getElementById("verificationRule");
@@ -159,7 +160,7 @@ $("checker").addEventListener("click", () => $("modal").showModal());
 $("review").addEventListener("click", () => {
   const age = Number($("age").value);
   const t = words[lang];
-  $("answer").textContent = (!age || age < 14 || age > 100)
+  $("answer").textContent = (!Number.isInteger(age) || age < 14 || age > 100)
     ? t.invalidAge
     : t.profile + ": " + age + " · " + $("category").value + " · " +
       $("education").value + ". " + t.reviewOnly;
