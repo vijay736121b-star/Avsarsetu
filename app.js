@@ -1,11 +1,175 @@
-const $=id=>document.getElementById(id);let lang=localStorage.getItem("avsarsetu-lang")||"en";let notices=[];
-function setLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-en]").forEach(el=>el.innerHTML=el.dataset[lang]);$("language").textContent=lang==="en"?"हिंदी":"English";$("search").placeholder=lang==="en"?"Search job, department or qualification…":"नौकरी, विभाग या योग्यता खोजें…";}
-$("language").addEventListener("click",()=>{lang=lang==="en"?"hi":"en";localStorage.setItem("avsarsetu-lang",lang);setLang();render();});
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function render(){let q=$("search").value.toLowerCase().trim(),d=$("district").value,k=$("kind").value,now=new Date();now.setHours(0,0,0,0);
-let rows=notices.filter(n=>n.verified===true&&n.status==="open"&&n.deadline&&new Date(n.deadline+"T23:59:59")>=now&&n.officialUrl&&(d==="all"||n.district===d)&&(k==="all"||n.type===k)&&(!q||[n.title_en,n.title_hi,n.department,n.district,n.qualification].join(" ").toLowerCase().includes(q)));
-$("count").textContent=rows.length;$("list").innerHTML=rows.map(n=>'<article class="card"><small>'+safe(n.district)+' · '+safe(n.department)+'</small><h3>'+safe(lang==="hi"?(n.title_hi||n.title_en):n.title_en)+'</h3><p>'+safe(n.qualification)+' · Deadline: '+safe(n.deadline)+'</p><small>Verified: '+safe(n.verifiedOn)+'</small><p><a href="'+safe(n.officialUrl)+'" target="_blank" rel="noopener">Official notice ↗</a></p></article>').join("");$("empty").hidden=rows.length>0;}
-["search","district","kind"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));$("year").textContent=new Date().getFullYear();
-$("checker").addEventListener("click",()=>{$("modal").showModal();});$("review").addEventListener("click",()=>{let a=Number($("age").value);$("answer").textContent=(!a||a<14||a>100)?"Please enter a valid age / सही आयु दर्ज करें।":"Profile noted: "+a+" years · "+$("category").value+" · "+$("education").value+". Compare every condition with the exact official notice. This tool cannot confirm eligibility. / सभी शर्तें मूल नोटिस से मिलाएँ। यह टूल पात्रता की पुष्टि नहीं करता।";});
-fetch("data/opportunities.json").then(r=>r.ok?r.json():[]).then(x=>{notices=Array.isArray(x)?x:[];render();}).catch(()=>render());setLang();render();
-if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const $ = id => document.getElementById(id);
+const MAX_VERIFICATION_AGE_DAYS = 7;
+const ALLOWED_TYPES = new Set(["job", "scholarship", "admission"]);
+let lang = "en";
+let notices = [];
+let loadFailed = false;
+
+try { lang = localStorage.getItem("avsarsetu-lang") || "en"; } catch (_) {}
+
+const words = {
+  en: {
+    open:"Open", closing:"Closing soon", deadline:"Deadline", noticeDate:"Notice date",
+    checked:"Last verified", employer:"Issuing authority", location:"Location",
+    qualification:"Qualification", age:"Age rule", category:"Reservation",
+    experience:"Experience", type:"Employment", pay:"Pay / stipend",
+    method:"How to apply", official:"Open official notice", expired:"Closed",
+    noOpen:"No currently verified open opportunities",
+    noOpenText:"We only show notices with a checked official source, a valid deadline and a recent verification. Please use the official source directory below.",
+    stale:"Some notices need re-verification and are temporarily hidden.",
+    loadError:"Opportunity data could not be loaded. Please retry when connected.",
+    profile:"Basic profile", reviewOnly:"This is not an eligibility verdict. Check every condition in the original notice.",
+    invalidAge:"Please enter a valid age.", review:"Profile noted",
+    verifiedRule:"A notice is shown only when its source and key details have been checked within the last 7 days."
+  },
+  hi: {
+    open:"आवेदन चालू", closing:"अंतिम तारीख नजदीक", deadline:"अंतिम तारीख", noticeDate:"नोटिस की तारीख",
+    checked:"अंतिम सत्यापन", employer:"जारी करने वाला विभाग", location:"कार्यस्थल",
+    qualification:"योग्यता", age:"आयु की शर्त", category:"आरक्षण",
+    experience:"अनुभव", type:"नियुक्ति का प्रकार", pay:"वेतन / वजीफा",
+    method:"आवेदन का तरीका", official:"आधिकारिक नोटिस खोलें", expired:"बंद",
+    noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं",
+    noOpenText:"हम केवल वही नोटिस दिखाते हैं जिनका आधिकारिक स्रोत, सही अंतिम तारीख और हाल का सत्यापन उपलब्ध हो। नीचे दिए आधिकारिक स्रोत देखें।",
+    stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
+    loadError:"अवसरों का डेटा लोड नहीं हुआ। इंटरनेट जुड़ने पर दोबारा प्रयास करें।",
+    profile:"बुनियादी प्रोफाइल", reviewOnly:"यह पात्रता का अंतिम निर्णय नहीं है। मूल नोटिस की हर शर्त जाँचें।",
+    invalidAge:"कृपया सही आयु दर्ज करें।", review:"प्रोफाइल दर्ज हुई",
+    verifiedRule:"नोटिस तभी दिखेगा जब उसके स्रोत और मुख्य शर्तों का पिछले 7 दिनों में सत्यापन हुआ हो।"
+  }
+};
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+function validDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0,10) === value;
+}
+function ageDays(dateString) {
+  if (!validDate(dateString)) return Infinity;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const checked = new Date(dateString + "T00:00:00");
+  return Math.floor((today - checked) / 86400000);
+}
+function safeOfficialUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" ? u.href : null;
+  } catch (_) { return null; }
+}
+function isVerifiedNotice(n) {
+  if (!n || n.verified !== true || n.sourceVerified !== true || n.status !== "open") return false;
+  if (!ALLOWED_TYPES.has(n.type) || !n.id || !n.title_en || !n.department || !n.district) return false;
+  if (!validDate(n.noticeDate) || !validDate(n.verifiedOn) || !validDate(n.deadline)) return false;
+  if (n.noticeDate > n.verifiedOn || n.verifiedOn > new Date().toISOString().slice(0,10)) return false;
+  if (ageDays(n.verifiedOn) > MAX_VERIFICATION_AGE_DAYS) return false;
+  if (ageDays(n.deadline) < 0) return false;
+  if (!safeOfficialUrl(n.officialUrl)) return false;
+  if (n.type === "job" && (!n.employmentType || !n.applicationMethod || !n.qualification)) return false;
+  return true;
+}
+function dateLabel(value) {
+  if (!validDate(value)) return "—";
+  return new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", {
+    day:"numeric", month:"short", year:"numeric"
+  }).format(new Date(value + "T00:00:00"));
+}
+function applyLanguage() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.innerHTML = el.dataset[lang] || el.dataset.en || "";
+  });
+  $("language").textContent = lang === "en" ? "हिंदी" : "English";
+  $("search").placeholder = lang === "en"
+    ? "Search job, department or qualification…"
+    : "नौकरी, विभाग या योग्यता खोजें…";
+  render();
+}
+function render() {
+  const t = words[lang];
+  const query = $("search").value.trim().toLowerCase();
+  const district = $("district").value;
+  const kind = $("kind").value;
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  const staleCount = notices.filter(n =>
+    n && n.verified === true && n.status === "open" &&
+    validDate(n.verifiedOn) && ageDays(n.verifiedOn) > MAX_VERIFICATION_AGE_DAYS
+  ).length;
+
+  const rows = notices.filter(n => {
+    if (!isVerifiedNotice(n)) return false;
+    const deadline = new Date(n.deadline + "T23:59:59");
+    const haystack = [
+      n.title_en, n.title_hi, n.department, n.district, n.qualification,
+      n.employmentType, n.location
+    ].join(" ").toLowerCase();
+    return deadline >= today &&
+      (district === "all" || n.district === district) &&
+      (kind === "all" || n.type === kind) &&
+      (!query || haystack.includes(query));
+  });
+
+  $("count").textContent = rows.length;
+  $("list").innerHTML = rows.map(n => {
+    const daysLeft = Math.ceil((new Date(n.deadline + "T23:59:59") - new Date()) / 86400000);
+    const status = daysLeft <= 7 ? t.closing : t.open;
+    const title = lang === "hi" ? (n.title_hi || n.title_en) : n.title_en;
+    const fields = [
+      [t.employer, n.department], [t.location, n.location || n.district],
+      [t.qualification, n.qualification], [t.age, n.ageRule],
+      [t.category, n.reservationRule], [t.experience, n.experienceRule],
+      [t.type, n.employmentType], [t.pay, n.pay],
+      [t.method, n.applicationMethod]
+    ].filter(pair => pair[1]);
+    return `<article class="card">
+      <div class="notice-top"><span class="notice-status ${daysLeft <= 7 ? "soon" : ""}">${safe(status)}</span><small>${safe(n.district)} · ${safe(n.type)}</small></div>
+      <h3>${safe(title)}</h3>
+      <div class="notice-details">${fields.map(([label,value]) => `<p><b>${safe(label)}:</b> ${safe(value)}</p>`).join("")}</div>
+      <div class="notice-dates">
+        <span><b>${safe(t.noticeDate)}:</b> ${safe(dateLabel(n.noticeDate))}</span>
+        <span><b>${safe(t.checked)}:</b> ${safe(dateLabel(n.verifiedOn))}</span>
+        <span class="deadline"><b>${safe(t.deadline)}:</b> ${safe(dateLabel(n.deadline))}</span>
+      </div>
+      <a class="official-link" href="${safe(safeOfficialUrl(n.officialUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.official)} ↗</a>
+    </article>`;
+  }).join("");
+
+  $("empty").hidden = rows.length > 0;
+  if (!rows.length) {
+    $("empty").querySelector("h3").textContent = loadFailed ? t.loadError : t.noOpen;
+    $("empty").querySelector("p").textContent = staleCount ? t.stale : t.noOpenText;
+  }
+  const rule = document.getElementById("verificationRule");
+  if (rule) rule.textContent = t.verifiedRule;
+}
+["search","district","kind"].forEach(id =>
+  $(id).addEventListener(id === "search" ? "input" : "change", render)
+);
+$("language").addEventListener("click", () => {
+  lang = lang === "en" ? "hi" : "en";
+  try { localStorage.setItem("avsarsetu-lang", lang); } catch (_) {}
+  applyLanguage();
+});
+$("year").textContent = new Date().getFullYear();
+$("checker").addEventListener("click", () => $("modal").showModal());
+$("review").addEventListener("click", () => {
+  const age = Number($("age").value);
+  const t = words[lang];
+  $("answer").textContent = (!age || age < 14 || age > 100)
+    ? t.invalidAge
+    : t.profile + ": " + age + " · " + $("category").value + " · " +
+      $("education").value + ". " + t.reviewOnly;
+});
+fetch("data/opportunities.json", { cache:"no-store" })
+  .then(response => { if (!response.ok) throw new Error("Could not load notices"); return response.json(); })
+  .then(data => { if (!Array.isArray(data)) throw new Error("Notice data must be an array"); notices = data; render(); })
+  .catch(() => { loadFailed = true; notices = []; render(); });
+
+applyLanguage();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
