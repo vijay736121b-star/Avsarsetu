@@ -13,4 +13,10 @@
 .notice-dates .deadline{color:#9a5b12}
 .official-link{display:inline-block;margin-top:12px;background:#087f5b;color:white!important;border-radius:8px;padding:9px 13px;font-size:11px;font-weight:800}
 @media(max-width:520px){.notice-details{grid-template-columns:1fr}.notice-dates{display:grid;grid-template-columns:1fr 1fr}}
-\n.empty .cta{cursor:pointer}\n.empty .cta[hidden]{display:none}\n
+
+.empty .cta{cursor:pointer}
+.empty .cta[hidden]{display:none}
+
+.empty-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.empty .cta[hidden],.empty .secondary-cta[hidden]{display:none!important}
+.secondary-cta{cursor:pointer;border:1px solid #cbded1;background:#fff;color:#087f5b;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px}
