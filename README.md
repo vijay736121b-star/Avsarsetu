@@ -6,7 +6,7 @@ A lightweight Hindi + English, mobile-first public-opportunity information PWA f
 - Responsive mobile-first interface and Hindi/English toggle
 - Eight North Bengal district filters, search and opportunity categories
 - Official district, state and employment source directory
-- Basic profile helper (not an eligibility decision)
+- Basic profile review (not an eligibility decision)
 - PWA manifest and service worker
 - Conservative vacancy display rules: no invented listings, expired listings or stale verification
 - Each job card can show employer, location, qualification, age, reservation, experience, employment type, pay, application method, notice date, verification date and deadline
