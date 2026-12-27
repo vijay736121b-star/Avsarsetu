@@ -17,7 +17,7 @@ const words = {
     noOpen:"No currently verified open opportunities", noMatch:"No opportunities match these filters.",
     noOpenText:"We only show notices with a checked official source, a valid deadline and a recent verification. Please use the official source directory below.",
     stale:"Some notices need re-verification and are temporarily hidden.",
-    loadError:"Opportunity data could not be loaded. Please retry when connected.",
+    loadError:"Opportunity data could not be loaded. Please retry when connected.", retry:"Retry loading",
     profile:"Basic profile", reviewOnly:"This is not an eligibility verdict. Check every condition in the original notice.",
     invalidAge:"Enter a whole age between 14 and 100.", profileLabel:"Profile noted", separator:" · ", educationLabel:"Education: ", categoryLabel:"Category: ",
     verifiedRule:"A notice is shown only when its source and key details have been checked within the last 7 days."
@@ -144,6 +144,8 @@ function render() {
     $("empty").querySelector("h3").textContent = loadFailed ? t.loadError : (hasFilters ? t.noMatch : t.noOpen);
     $("empty").querySelector("p").textContent = staleCount ? t.stale : t.noOpenText;
   }
+  $("retry").hidden = !loadFailed;
+  $("retry").textContent = t.retry;
   const rule = document.getElementById("verificationRule");
   if (rule) rule.textContent = t.verifiedRule;
 }
@@ -165,10 +167,23 @@ $("review").addEventListener("click", () => {
     : t.profileLabel + ": " + age + t.separator + t.categoryLabel + $("category").selectedOptions[0].textContent + t.separator +
       t.educationLabel + $("education").selectedOptions[0].textContent + ". " + t.reviewOnly;
 });
-fetch("data/opportunities.json", { cache:"no-store" })
-  .then(response => { if (!response.ok) throw new Error("Could not load notices"); return response.json(); })
-  .then(data => { if (!Array.isArray(data)) throw new Error("Notice data must be an array"); notices = data; render(); })
-  .catch(() => { loadFailed = true; notices = []; render(); });
+async function loadNotices() {
+  loadFailed = false;
+  $("retry").hidden = true;
+  try {
+    const response = await fetch("data/opportunities.json", { cache:"no-store" });
+    if (!response.ok) throw new Error("Could not load notices");
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Notice data must be an array");
+    notices = data;
+  } catch (_) {
+    loadFailed = true;
+    notices = [];
+  }
+  render();
+}
+$("retry").addEventListener("click", loadNotices);
+loadNotices();
 
 applyLanguage();
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
