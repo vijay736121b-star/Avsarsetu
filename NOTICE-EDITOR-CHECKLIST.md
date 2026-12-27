@@ -1,18 +1,32 @@
-# AvsarSetu Notice Editor Checklist
+# AvsarSetu – Human Notice Verification Checklist
 
-Before adding a notice to `data/opportunities.json`:
+Do not publish a vacancy until every relevant item below has been checked against the original notice and application portal.
 
-1. Open the original official notice PDF or portal.
-2. Confirm issuing authority and official domain.
-3. Confirm application opening and closing dates.
-4. Verify exact age cut-off date and category relaxation.
-5. Verify education, minimum percentage, subject, trade and computer qualification wording.
-6. Verify experience; do not equate unrelated experience.
-7. Verify domicile, district preference, language, gender and physical standards where applicable.
-8. Record pay, contract duration, location and application method where stated.
-9. Record publication date and date checked.
-10. Test the official URL on mobile.
-11. Set `verified: true` only after checking the original notice.
-12. Remove or close the listing when the deadline passes or notice is withdrawn.
+## Source and status
+- [ ] Original notice comes from the issuing government department, district administration, court, institution or officially authorized employer.
+- [ ] Source and notice PDF/portal are genuine; exact official URL opens on mobile.
+- [ ] Applications are currently being accepted; no corrigendum, cancellation or extension was missed.
+- [ ] Application start date, last date, time and timezone are recorded.
+- [ ] Notice publication date and latest manual verification date are recorded.
 
-If a condition is missing or ambiguous, state that clearly. Never infer reservation benefits or eligibility.
+## Eligibility
+- [ ] Age limit and exact cut-off date.
+- [ ] SC/ST/OBC/EWS/PwBD relaxation and applicable proof requirements.
+- [ ] Minimum education and minimum percentage.
+- [ ] Required subject, trade, diploma title and computer qualification wording.
+- [ ] Experience duration and exact type of experience accepted.
+- [ ] Domicile, district/local preference and language requirements.
+- [ ] Gender eligibility and physical standards, if any.
+
+## Employment and application
+- [ ] Permanent, contractual, temporary, outsourced, project or walk-in status.
+- [ ] Pay, contract duration and work location.
+- [ ] Application method, fee (if any), required documents and official application link.
+
+## Publication decision
+- [ ] Unknown terms are explicitly marked "Not specified in notice"; never guessed.
+- [ ] `verified: true` and `sourceVerified: true` are set only after human verification.
+- [ ] Verification is no more than 7 days old.
+- [ ] Notice is rechecked before its deadline and closed/removed immediately after expiry or withdrawal.
+
+Never infer eligibility, reservation benefits or equivalence of unrelated experience/certificates. The app is an independent information service, not a recruiting authority.
