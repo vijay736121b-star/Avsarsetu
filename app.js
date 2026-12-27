@@ -19,7 +19,7 @@ const words = {
     stale:"Some notices need re-verification and are temporarily hidden.",
     loadError:"Opportunity data could not be loaded. Please retry when connected.",
     profile:"Basic profile", reviewOnly:"This is not an eligibility verdict. Check every condition in the original notice.",
-    invalidAge:"Please enter a valid age.", review:"Profile noted",
+    invalidAge:"Enter a whole age between 14 and 100.", profileLabel:"Profile noted", separator:" · ", educationLabel:"Education: ", categoryLabel:"Category: ",
     verifiedRule:"A notice is shown only when its source and key details have been checked within the last 7 days."
   },
   hi: {
@@ -33,7 +33,7 @@ const words = {
     stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
     loadError:"अवसरों का डेटा लोड नहीं हुआ। इंटरनेट जुड़ने पर दोबारा प्रयास करें।",
     profile:"बुनियादी प्रोफाइल", reviewOnly:"यह पात्रता का अंतिम निर्णय नहीं है। मूल नोटिस की हर शर्त जाँचें।",
-    invalidAge:"कृपया सही आयु दर्ज करें।", review:"प्रोफाइल दर्ज हुई",
+    invalidAge:"14 से 100 के बीच पूरी आयु दर्ज करें।", profileLabel:"प्रोफाइल जानकारी", separator:" · ", educationLabel:"शिक्षा: ", categoryLabel:"श्रेणी: ",
     verifiedRule:"नोटिस तभी दिखेगा जब उसके स्रोत और मुख्य शर्तों का पिछले 7 दिनों में सत्यापन हुआ हो।"
   }
 };
@@ -162,8 +162,8 @@ $("review").addEventListener("click", () => {
   const t = words[lang];
   $("answer").textContent = (!Number.isInteger(age) || age < 14 || age > 100)
     ? t.invalidAge
-    : t.profile + ": " + age + " · " + $("category").value + " · " +
-      $("education").value + ". " + t.reviewOnly;
+    : t.profileLabel + ": " + age + t.separator + t.categoryLabel + $("category").selectedOptions[0].textContent + t.separator +
+      t.educationLabel + $("education").selectedOptions[0].textContent + ". " + t.reviewOnly;
 });
 fetch("data/opportunities.json", { cache:"no-store" })
   .then(response => { if (!response.ok) throw new Error("Could not load notices"); return response.json(); })
