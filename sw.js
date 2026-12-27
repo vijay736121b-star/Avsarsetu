@@ -1,5 +1,5 @@
-const CACHE = "avsarsetu-v2";
-const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./data/opportunities.json", "./assets/icon.svg"];
+const CACHE = "avsarsetu-v3";
+const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./assets/icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
@@ -14,13 +14,25 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  const sameOrigin = url.origin === self.location.origin;
-  if (!sameOrigin) return;
-  const isData = url.pathname.endsWith("/data/opportunities.json");
+  if (url.origin !== self.location.origin) return;
+
+  // Vacancy data must always come from the live network. Never serve a cached
+  // recruitment notice while offline because a vacancy may have been withdrawn.
+  const isVacancyData = url.pathname.endsWith("/data/opportunities.json");
+  if (isVacancyData) {
+    event.respondWith(fetch(event.request, { cache: "no-store" }).catch(() =>
+      new Response("[]", {
+        status: 503,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+      })
+    ));
+    return;
+  }
+
   event.respondWith((async () => {
     try {
       const fresh = await fetch(event.request, { cache: "no-store" });
-      if (fresh && fresh.ok && !isData) {
+      if (fresh && fresh.ok) {
         const cache = await caches.open(CACHE);
         cache.put(event.request, fresh.clone());
       }
