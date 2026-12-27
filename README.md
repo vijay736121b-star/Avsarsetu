@@ -1,54 +1,67 @@
 # AvsarSetu – अवसर सेतु
 
-A lightweight Hindi + English, mobile-first PWA for verified public opportunities in North Bengal.
+A lightweight Hindi + English, mobile-first public-opportunity information PWA for North Bengal.
 
 ## Features
 - Responsive mobile-first interface and Hindi/English toggle
 - Eight North Bengal district filters, search and opportunity categories
 - Official district, state and employment source directory
-- Basic eligibility information helper (not an official eligibility decision)
+- Basic profile helper (not an eligibility decision)
 - PWA manifest and service worker
-- Privacy and verification guidelines
-- Empty opportunity dataset by design: no invented vacancies
+- Conservative vacancy display rules: no invented listings, expired listings or stale verification
+- Each job card can show employer, location, qualification, age, reservation, experience, employment type, pay, application method, notice date, verification date and deadline
 
-## Publish with GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Select **Deploy from a branch**.
-3. Choose branch `main` and folder `/(root)`, then Save.
-4. Wait for deployment. Site URL: https://vijay736121b-star.github.io/Avsarsetu/
+## Publish
+GitHub Pages is configured from branch `main`, folder `/(root)`.
+Site: https://vijay736121b-star.github.io/Avsarsetu/
 
-## Add a verified notice
-Add an object to `data/opportunities.json`:
+## Adding a notice
+Only add a notice after manually reading the original official notification and confirming the application portal is open. Example:
+
 ```json
 {
-  "id":"unique-id",
-  "type":"job",
-  "title_en":"Post title",
-  "title_hi":"पद का नाम",
-  "department":"Issuing authority",
-  "district":"Alipurduar",
-  "qualification":"Exact qualification from the notice",
-  "deadline":"2027-01-31",
-  "noticeDate":"2027-01-10",
-  "verifiedOn":"2027-01-12",
-  "status":"open",
-  "verified":true,
-  "officialUrl":"https://official-government-domain.example/notice.pdf"
+  "id": "unique-notice-id",
+  "type": "job",
+  "title_en": "Post title",
+  "title_hi": "पद का नाम",
+  "department": "Issuing authority",
+  "district": "Alipurduar",
+  "location": "Work location stated in notice",
+  "qualification": "Exact qualification wording from notice",
+  "ageRule": "Exact age and cut-off date; otherwise say not specified",
+  "reservationRule": "Exact category-wise relaxation; otherwise say not specified",
+  "experienceRule": "Exact experience requirement; do not infer equivalence",
+  "employmentType": "Permanent / Contractual / Temporary / Outsourced / Walk-in",
+  "pay": "Exact pay or stipend stated in notice",
+  "applicationMethod": "Online portal / Offline submission / Walk-in",
+  "noticeDate": "2026-12-20",
+  "verifiedOn": "2026-12-27",
+  "deadline": "2027-01-10",
+  "status": "open",
+  "verified": true,
+  "sourceVerified": true,
+  "officialUrl": "https://official-authority.example/notice.pdf"
 }
 ```
-Allowed types: `job`, `scholarship`, `admission`.
 
-## Mandatory verification
-- Confirm the original notice is hosted on an official government/institution domain.
-- Confirm applications are open and the deadline has not passed.
-- Verify exact age cut-off, category relaxation, education, percentage, subject/trade, experience, domicile, language and physical standards.
-- Distinguish permanent, contractual, temporary, outsourced and walk-in roles.
-- Never assume unrelated experience or a diploma meets a post's requirement.
-- Record notice date and verification date. Remove expired/withdrawn notices.
-- If any key condition is unclear, state the uncertainty; do not mark the candidate eligible.
+Allowed `type`: `job`, `scholarship`, `admission`.
 
-## Limitations
-- This version does not automatically crawl government websites.
-- Eligibility helper is informational only and does not apply post-specific reservation rules.
-- No live vacancy data is preloaded to avoid misinformation.
-- Offline cache may show older opportunity data until refreshed online.
+## Mandatory checks before setting verified=true
+1. Original notice is published by the recruiting government department, district administration, court, institution or an officially authorized agency.
+2. The exact application link works and applications are still being accepted.
+3. Notice date, application start, closing date and age cut-off are read from the notice.
+4. SC/ST/OBC/EWS/PwBD relaxation is copied only when explicitly supported by the notice and applicable rules.
+5. Education, minimum percentage, subject/trade, computer certificate wording and experience are checked separately.
+6. Domicile, local preference, language, gender and physical standards are checked where applicable.
+7. Employment type, pay, work location and application method are recorded.
+8. Unknown or unstated conditions must be written as "Not specified in notice" in the card data; never guess.
+9. `sourceVerified: true` means a human has checked the issuing authority and original source. It is not inferred from a search result.
+10. Recheck the original notice at least every 7 days. The app automatically hides notices whose verification is older than 7 days, whose deadline has passed, whose dates are malformed, or whose source is not HTTPS.
+11. Set status to `closed` or remove the listing when the notice closes, is withdrawn or is corrected.
+
+## Important limitations
+- This is not an official government service and does not recruit.
+- The app does not automatically crawl government websites or send alerts.
+- A 7-day verification freshness rule is a safety filter, not a guarantee that a vacancy remains open; recheck the official portal immediately before applying.
+- The profile helper is not a post-specific eligibility calculation and does not apply reservation rules.
+- No vacancies are preloaded until they are individually verified.
