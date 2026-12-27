@@ -66,7 +66,7 @@ function isVerifiedNotice(n) {
   if (!validDate(n.noticeDate) || !validDate(n.verifiedOn) || !validDate(n.deadline)) return false;
   if (n.noticeDate > n.verifiedOn || n.verifiedOn > new Date().toISOString().slice(0,10)) return false;
   if (ageDays(n.verifiedOn) > MAX_VERIFICATION_AGE_DAYS) return false;
-  if (ageDays(n.deadline) < 0) return false;
+  if (new Date(n.deadline + "T23:59:59") < new Date()) return false;
   if (!safeOfficialUrl(n.officialUrl)) return false;
   if (n.type === "job" && (!n.employmentType || !n.applicationMethod || !n.qualification)) return false;
   return true;
