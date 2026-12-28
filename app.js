@@ -14,7 +14,7 @@ const words = {
     qualification:"Qualification", age:"Age rule", category:"Reservation",
     experience:"Experience", type:"Employment", pay:"Pay / stipend",
     method:"How to apply", official:"Open original notice", applyPortal:"Open application portal", expired:"Closed",
-    noOpen:"No currently verified open opportunities", noMatch:"No opportunities match these filters.",
+    noOpen:"No currently verified open opportunities", noMatch:"No verified opportunities match these filters. Try All North Bengal or clear filters.",
     noOpenText:"We only show notices with a checked official source, a valid deadline and a recent verification. Please use the official source directory below.",
     stale:"Some notices need re-verification and are temporarily hidden.",
     loadErrorTitle:"Unable to load opportunities", loadErrorText:"Please check your internet connection and try again. No listings are shown until the data loads successfully.", retry:"Retry loading", clearFilters:"Clear filters",
@@ -28,7 +28,7 @@ const words = {
     qualification:"योग्यता", age:"आयु की शर्त", category:"आरक्षण",
     experience:"अनुभव", type:"नियुक्ति का प्रकार", pay:"वेतन / वजीफा",
     method:"आवेदन का तरीका", official:"मूल आधिकारिक नोटिस खोलें", applyPortal:"आवेदन पोर्टल खोलें", expired:"बंद",
-    noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं", noMatch:"इन फ़िल्टरों से मेल खाता कोई अवसर नहीं मिला।",
+    noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं", noMatch:"इन फ़िल्टरों से कोई सत्यापित अवसर नहीं मिला। पूरा उत्तर बंगाल चुनें या फ़िल्टर हटाएँ।",
     noOpenText:"हम केवल वही नोटिस दिखाते हैं जिनका आधिकारिक स्रोत, सही अंतिम तारीख और हाल का सत्यापन उपलब्ध हो। नीचे दिए आधिकारिक स्रोत देखें।",
     stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
     loadErrorTitle:"अवसरों की जानकारी लोड नहीं हो सकी", loadErrorText:"कृपया इंटरनेट कनेक्शन जाँचें और दोबारा प्रयास करें। डेटा सफलतापूर्वक लोड होने तक कोई सूची नहीं दिखाई जाएगी।", retry:"दोबारा लोड करें", clearFilters:"फ़िल्टर हटाएँ",
@@ -108,7 +108,8 @@ function render() {
     const deadline = new Date(n.deadline + "T23:59:59");
     const haystack = [
       n.title_en, n.title_hi, n.department, n.district, n.qualification,
-      n.employmentType, n.location, n.ageRule, n.experienceRule, n.pay
+      n.employmentType, n.location, n.ageRule, n.experienceRule, n.pay,
+      ...(Array.isArray(n.searchKeywords) ? n.searchKeywords : [])
     ].join(" ").toLowerCase();
     return deadline >= today &&
       (district === "all" || n.district === district) &&
