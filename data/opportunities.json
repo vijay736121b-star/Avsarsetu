@@ -387,9 +387,9 @@
     "verifiedOn": "2026-12-28",
     "deadline": null,
     "deadlineStatus": "not-announced",
-    "status": "open",
-    "verified": true,
-    "sourceVerified": true,
+    "status": "review",
+    "verified": false,
+    "sourceVerified": false,
     "officialUrl": "https://www.oasis.wb.gov.in/",
     "applicationUrl": "https://www.oasis.wb.gov.in/",
     "searchKeywords": [
