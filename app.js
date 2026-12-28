@@ -111,10 +111,11 @@ function render() {
     const haystack = [
       n.title_en, n.title_hi, n.department, n.district, n.qualification,
       n.employmentType, n.location, n.ageRule, n.experienceRule, n.pay,
+      ...(Array.isArray(n.eligibleDistricts) ? n.eligibleDistricts : []),
       ...(Array.isArray(n.searchKeywords) ? n.searchKeywords : [])
     ].join(" ").toLowerCase();
     return (!deadline || deadline >= today) &&
-      (district === "all" || n.district === district || n.district === "All North Bengal") &&
+      (district === "all" || n.district === district || n.district === "All North Bengal" || (Array.isArray(n.eligibleDistricts) && n.eligibleDistricts.includes(district))) &&
       (kind === "all" || n.type === kind) &&
       (!query || haystack.includes(query));
   });
