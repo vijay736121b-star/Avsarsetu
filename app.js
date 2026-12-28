@@ -114,7 +114,7 @@ function render() {
       ...(Array.isArray(n.searchKeywords) ? n.searchKeywords : [])
     ].join(" ").toLowerCase();
     return (!deadline || deadline >= today) &&
-      (district === "all" || n.district === district) &&
+      (district === "all" || n.district === district || n.district === "All North Bengal") &&
       (kind === "all" || n.type === kind) &&
       (!query || haystack.includes(query));
   });
@@ -125,7 +125,7 @@ function render() {
     const status = daysLeft === null ? t.noDeadline : (daysLeft <= 7 ? t.closing : t.open);
     const title = lang === "hi" ? (n.title_hi || n.title_en) : n.title_en;
     const fields = [
-      [t.employer, n.department], [t.location, n.location || n.district],
+      [t.employer, n.department], [t.location, n.location || n.district], [lang === "hi" ? "पदों की संख्या" : "Vacancies", n.vacancies],
       [t.qualification, n.qualification], [t.age, n.ageRule],
       [t.category, n.reservationRule], [t.experience, n.experienceRule],
       [t.type, n.employmentType], [t.pay, n.pay],
