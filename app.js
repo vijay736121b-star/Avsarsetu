@@ -13,7 +13,7 @@ const words = {
     checked:"Last verified", employer:"Issuing authority", location:"Location",
     qualification:"Qualification", age:"Age rule", category:"Reservation",
     experience:"Experience", type:"Employment", pay:"Pay / stipend",
-    method:"How to apply", official:"Open original notice", applyPortal:"Open application portal", expired:"Closed",
+    method:"How to apply", official:"Open original notice", applyPortal:"Open application portal", corrigendum:"Open corrigendum", expired:"Closed",
     noOpen:"No currently verified open opportunities", noMatch:"No verified opportunities match these filters. Try All North Bengal or clear filters.",
     noOpenText:"We only show notices with a checked official source, a valid deadline and a recent verification. Please use the official source directory below.",
     stale:"Some notices need re-verification and are temporarily hidden.",
@@ -27,7 +27,7 @@ const words = {
     checked:"अंतिम सत्यापन", employer:"जारी करने वाला विभाग", location:"कार्यस्थल",
     qualification:"योग्यता", age:"आयु की शर्त", category:"आरक्षण",
     experience:"अनुभव", type:"नियुक्ति का प्रकार", pay:"वेतन / वजीफा",
-    method:"आवेदन का तरीका", official:"मूल आधिकारिक नोटिस खोलें", applyPortal:"आवेदन पोर्टल खोलें", expired:"बंद",
+    method:"आवेदन का तरीका", official:"मूल आधिकारिक नोटिस खोलें", applyPortal:"आवेदन पोर्टल खोलें", corrigendum:"शुद्धिपत्र खोलें", expired:"बंद",
     noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं", noMatch:"इन फ़िल्टरों से कोई सत्यापित अवसर नहीं मिला। पूरा उत्तर बंगाल चुनें या फ़िल्टर हटाएँ।",
     noOpenText:"हम केवल वही नोटिस दिखाते हैं जिनका आधिकारिक स्रोत, सही अंतिम तारीख और हाल का सत्यापन उपलब्ध हो। नीचे दिए आधिकारिक स्रोत देखें।",
     stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
@@ -143,6 +143,7 @@ function render() {
       </div>
       <a class="official-link" href="${safe(safeOfficialUrl(n.officialUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.official)} ↗</a>
       ${safeOfficialUrl(n.applicationUrl) ? `<a class="official-link" href="${safe(safeOfficialUrl(n.applicationUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.applyPortal)} ↗</a>` : ""}
+      ${safeOfficialUrl(n.corrigendumUrl) ? `<a class="official-link" href="${safe(safeOfficialUrl(n.corrigendumUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.corrigendum)} ↗</a>` : ""}
     </article>`;
   }).join("");
 
