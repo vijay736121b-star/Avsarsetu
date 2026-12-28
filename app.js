@@ -170,14 +170,37 @@ $("language").addEventListener("click", () => {
   applyLanguage();
 });
 $("year").textContent = new Date().getFullYear();
-$("checker").addEventListener("click", () => $("modal").showModal());
+function populateNoticeChoices() {
+  const select = $("noticeChoice");
+  if (!select) return;
+  const previous = select.value;
+  const current = notices.filter(isVerifiedNotice).sort((a,b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+  select.innerHTML = '<option value="">Select a currently listed notice / वर्तमान नोटिस चुनें</option>' +
+    current.map(n => '<option value="' + safe(n.id) + '">' + safe((lang === "hi" ? (n.title_hi || n.title_en) : n.title_en) + " — " + n.district) + '</option>').join("");
+  if (current.some(n => n.id === previous)) select.value = previous;
+}
+$("checker").addEventListener("click", () => {
+  populateNoticeChoices();
+  $("modal").showModal();
+});
 $("review").addEventListener("click", () => {
   const age = Number($("age").value);
   const t = words[lang];
-  $("answer").textContent = (!Number.isInteger(age) || age < 14 || age > 100)
-    ? t.invalidAge
-    : t.profileLabel + ": " + age + t.separator + t.categoryLabel + $("category").selectedOptions[0].textContent + t.separator +
-      t.educationLabel + $("education").selectedOptions[0].textContent + ". " + t.checklist + " " + t.reviewOnly;
+  const selected = notices.find(n => n.id === $("noticeChoice").value && isVerifiedNotice(n));
+  if (!Number.isInteger(age) || age < 14 || age > 100) {
+    $("answer").textContent = t.invalidAge;
+    return;
+  }
+  if (!selected) {
+    $("answer").textContent = lang === "hi" ? "कृपया सूची से एक वर्तमान सत्यापित नोटिस चुनें।" : "Please select a currently verified notice from the list.";
+    return;
+  }
+  const profile = $("category").value + " · " + $("education").value + " · " + age + (lang === "hi" ? " वर्ष" : " years");
+  const title = lang === "hi" ? (selected.title_hi || selected.title_en) : selected.title_en;
+  const result = lang === "hi"
+    ? "चुना गया नोटिस: " + title + " (" + selected.district + ")। आपकी प्रोफाइल: " + profile + "।\n\nनोटिस में दी गई योग्यता: " + selected.qualification + "\nआयु की शर्त: " + selected.ageRule + "\nश्रेणी/आरक्षण: " + selected.reservationRule + "\nअनुभव: " + selected.experienceRule + "\n\nप्रारंभिक समीक्षा: यह टूल आपकी जानकारी को नोटिस की शर्तों से भरोसेमंद तरीके से मिलाकर पात्रता तय नहीं कर सकता। कृपया मूल नोटिस में आयु की कट-ऑफ तारीख, विषय/डिग्री, प्रमाणपत्र, निवास, अनुभव, दस्तावेज और आवेदन का तरीका स्वयं मिलाएँ। अंतिम निर्णय संबंधित विभाग का है।"
+    : "Selected notice: " + title + " (" + selected.district + "). Your profile: " + profile + ".\n\nQualification stated: " + selected.qualification + "\nAge rule: " + selected.ageRule + "\nCategory/reservation: " + selected.reservationRule + "\nExperience: " + selected.experienceRule + "\n\nPreliminary review: this tool cannot reliably determine eligibility from these profile fields. Manually compare the age cut-off date, subject/degree, certificates, domicile, experience, documents and application method in the original notice. The recruiting authority makes the final decision.";
+  $("answer").textContent = result;
 });
 async function loadNotices() {
   loadFailed = false;
