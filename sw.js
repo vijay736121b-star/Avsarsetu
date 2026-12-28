@@ -1,4 +1,4 @@
-const CACHE = "avsarsetu-v4";
+const CACHE = "avsarsetu-v5";
 const CORE = ["./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest", "./assets/icon.svg"];
 
 self.addEventListener("install", event => {
