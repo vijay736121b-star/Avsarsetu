@@ -1,0 +1,33 @@
+name: Validate opportunity data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/opportunities.json"
+      - "scripts/validate-opportunities.js"
+      - ".github/workflows/validate-opportunities.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/opportunities.json"
+      - "scripts/validate-opportunities.js"
+      - ".github/workflows/validate-opportunities.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate opportunity records
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate opportunity JSON
+        run: node scripts/validate-opportunities.js
