@@ -406,5 +406,47 @@
       "west bengal",
       "2026-27"
     ]
+  },
+  {
+    "id": "emrs-nagrakata-class-vi-vii-admission-2027",
+    "type": "admission",
+    "title_en": "EMRS Nagrakata – Admission to Classes VI & VII (2027–28)",
+    "title_hi": "EMRS नागराकाटा – कक्षा VI और VII में प्रवेश (2027–28)",
+    "department": "Eklavya Model Residential School, Nagrakata – Tribal Development Department, Government of West Bengal",
+    "district": "Jalpaiguri",
+    "eligibleDistricts": [
+      "Jalpaiguri",
+      "Alipurduar"
+    ],
+    "location": "Eklavya Model Residential School (EMRS), Nagrakata, Jalpaiguri",
+    "qualification": "Eligible Scheduled Tribe (ST) students from Jalpaiguri and Alipurduar. Class VI: passed/appearing in Class V; age 10–13 years as on 31/03/2027. Class VII: passed/appearing in Class VI; age 11–14 years as on 31/03/2027. Students already studying in or passed a higher class than the one applied for are not eligible. Upper age limit relaxable by 2 years for Divyang students.",
+    "ageRule": "Class VI: 10–13 years; Class VII: 11–14 years, as on 31/03/2027. Upper age relaxation of 2 years for Divyang students.",
+    "reservationRule": "Eligible ST students; seats include ST and PVTG allocations. See original notice for exact seat distribution.",
+    "experienceRule": "Not applicable.",
+    "employmentType": "Free co-educational residential school admission",
+    "pay": "No tuition fee; hostel accommodation, meals, uniforms and textbooks are provided as stated in the notice.",
+    "applicationMethod": "Offline only. Collect and submit the prescribed form at EMRS Nagrakata on working days (10:30 AM–4:00 PM; Saturday 10:30 AM–1:00 PM) by 14/01/2027. Attach self-attested birth, ST/category, domicile and previous-class records plus two passport photos.",
+    "noticeDate": "2026-12-14",
+    "verifiedOn": "2026-12-28",
+    "deadline": "2027-01-14",
+    "status": "open",
+    "verified": true,
+    "sourceVerified": true,
+    "officialUrl": "https://cdn.s3waas.gov.in/s3fccb60fb512d13df5083790d64c4d5dd/uploads/2026/12/17973990519793.pdf",
+    "searchKeywords": [
+      "admission",
+      "school admission",
+      "emrs",
+      "nagrakata",
+      "class 6",
+      "class vi",
+      "class 7",
+      "class vii",
+      "lateral entry",
+      "tribal residential school",
+      "st students",
+      "आदिवासी छात्र",
+      "प्रवेश"
+    ]
   }
 ]
