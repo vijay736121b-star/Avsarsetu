@@ -467,5 +467,44 @@
       "दक्षिण दिनाजपुर",
       "फेलोशिप"
     ]
+  },
+  {
+    "id": "oasis-west-bengal-scholarship-2026-27",
+    "type": "scholarship",
+    "title_en": "OASIS Scholarships – West Bengal (Academic Session 2026–27)",
+    "title_hi": "OASIS छात्रवृत्ति – पश्चिम बंगाल (शैक्षणिक सत्र 2026–27)",
+    "department": "Backward Classes Welfare Department, Government of West Bengal",
+    "district": "All North Bengal",
+    "location": "Eligible students across West Bengal, including North Bengal; scheme-specific district, class and category conditions apply.",
+    "qualification": "For eligible SC, ST and OBC students. Pre-Matric and Post-Matric schemes are listed for the 2026–27 session. Exact class, income, institution and category conditions differ by scheme; read the official guidelines before applying.",
+    "ageRule": "No single age limit stated on the portal landing page; follow the selected scheme guidelines.",
+    "reservationRule": "Separate SC, ST and OBC scholarship components; eligibility and benefits are scheme-specific.",
+    "experienceRule": "Not applicable.",
+    "employmentType": "Scholarship – student financial assistance",
+    "pay": "Benefit amount depends on the selected scholarship scheme and eligibility.",
+    "applicationMethod": "Online application through the official OASIS portal. ST applicants are instructed to generate NSP One-Time Registration (OTR) before applying. Check the portal for scheme-specific requirements and current availability.",
+    "noticeDate": "2026-09-12",
+    "verifiedOn": "2026-12-28",
+    "deadline": null,
+    "deadlineStatus": "not-announced",
+    "status": "open",
+    "verified": true,
+    "sourceVerified": true,
+    "officialUrl": "https://www.oasis.wb.gov.in/",
+    "applicationUrl": "https://www.oasis.wb.gov.in/",
+    "searchKeywords": [
+      "OASIS",
+      "scholarship",
+      "SC scholarship",
+      "ST scholarship",
+      "OBC scholarship",
+      "pre matric",
+      "post matric",
+      "2026-27",
+      "छात्रवृत्ति",
+      "अनुसूचित जाति",
+      "अनुसूचित जनजाति",
+      "अन्य पिछड़ा वर्ग"
+    ]
   }
 ]
