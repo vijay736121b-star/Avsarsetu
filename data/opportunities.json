@@ -409,5 +409,55 @@
       "आदिवासी छात्र",
       "प्रवेश"
     ]
+  },
+  {
+    "id": "visvabharati-aspirational-block-fellow-2026",
+    "type": "job",
+    "title_en": "Aspirational Block Fellow (ABF) – Visva-Bharati",
+    "title_hi": "एस्पिरेशनल ब्लॉक फेलो (ABF) – विश्वभारती",
+    "department": "Visva-Bharati – Aspirational Blocks Programme, West Bengal",
+    "district": "Malda",
+    "eligibleDistricts": [
+      "Malda",
+      "Uttar Dinajpur",
+      "Dakshin Dinajpur"
+    ],
+    "location": "Malda: Chanchal-I, Habibpur, Harishchandrapur-II; Uttar Dinajpur: Itahar, Hemtabad, Goalpokher-I, Goalpokher-II, Chopra, Islampur; Dakshin Dinajpur: Kumarganj. Other clusters are in districts outside North Bengal.",
+    "vacancies": 26,
+    "qualification": "Postgraduate degree with First Class or CGPA 6.0 in any discipline from a reputed institution. Required: data analysis and presentation skills, social-media familiarity, project-management skills, experience/internship with a development organisation, good communication and local-language knowledge of the respective block. Preference for social sciences, rural development or development studies background.",
+    "ageRule": "23–38 years as on 01/01/2026. Upper-age relaxation: 5 years for SC/ST/OBC/PH candidates and all women; 10 years for PwD candidates; Ex-Servicemen as per defence service period. Read the official notice for exact conditions.",
+    "reservationRule": "26 Aspirational Block Fellow engagements across 26 blocks and multiple clusters; no post-wise caste reservation breakup stated in the notice.",
+    "experienceRule": "Experience or internship with a development organisation is required. Prior development-sector and project-management experience is desirable.",
+    "employmentType": "Purely contractual for one financial year; may be extended one year at a time subject to satisfactory performance and NITI Aayog approval. No claim to regular government appointment.",
+    "pay": "Net monthly stipend ₹52,680 after deductions, including travel allowance and other necessary support.",
+    "applicationMethod": "Apply online through the official Visva-Bharati ABF portal by 05/01/2027 at 11:59 PM. Select cluster(s) from the dropdown in order of preference; candidates may apply for multiple clusters. Read the notice before submitting.",
+    "noticeDate": "2026-12-21",
+    "verifiedOn": "2026-12-28",
+    "deadline": "2027-01-05",
+    "status": "open",
+    "verified": true,
+    "sourceVerified": true,
+    "officialUrl": "https://www.visvabharati.ac.in/home/wp-content/uploads/2026/12/Adobe-Scan-Dec-21-2026.pdf",
+    "applicationUrl": "https://vbabf.visvabharati.ac.in/",
+    "searchKeywords": [
+      "aspirational block fellow",
+      "abf",
+      "visva bharati",
+      "visvabharati",
+      "fellowship",
+      "development sector",
+      "project management",
+      "postgraduate",
+      "post graduate",
+      "pg",
+      "malda",
+      "uttar dinajpur",
+      "dakshin dinajpur",
+      "kumarganj",
+      "itahar",
+      "islampur",
+      "habibpur",
+      "chanchal"
+    ]
   }
 ]
