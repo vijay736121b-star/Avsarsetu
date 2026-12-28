@@ -19,7 +19,7 @@ const words = {
     stale:"Some notices need re-verification and are temporarily hidden.",
     loadErrorTitle:"Unable to load opportunities", loadErrorText:"Please check your internet connection and try again. No listings are shown until the data loads successfully.", retry:"Retry loading", clearFilters:"Clear filters",
     profile:"Basic profile", reviewOnly:"This is not an eligibility verdict. Check every condition in the original notice.",
-    invalidAge:"Enter a whole age between 14 and 100.", profileLabel:"Profile noted", separator:" · ", educationLabel:"Education: ", categoryLabel:"Category: ",
+    invalidAge:"Enter a whole age between 14 and 100.", profileLabel:"Preparation checklist", separator:" · ", educationLabel:"Education: ", categoryLabel:"Category: ", checklist:"Before applying, check: exact qualification and subject; age cut-off and any valid relaxation; category and certificate rules; domicile or district condition; experience and registration requirements; documents; application mode; and final date/time. Compare each point with the original notice.",
     verifiedRule:"A notice is shown only when its source and key details have been checked within the last 7 days."
   },
   hi: {
@@ -33,7 +33,7 @@ const words = {
     stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
     loadErrorTitle:"अवसरों की जानकारी लोड नहीं हो सकी", loadErrorText:"कृपया इंटरनेट कनेक्शन जाँचें और दोबारा प्रयास करें। डेटा सफलतापूर्वक लोड होने तक कोई सूची नहीं दिखाई जाएगी।", retry:"दोबारा लोड करें", clearFilters:"फ़िल्टर हटाएँ",
     profile:"बुनियादी प्रोफाइल", reviewOnly:"यह पात्रता का अंतिम निर्णय नहीं है। मूल नोटिस की हर शर्त जाँचें।",
-    invalidAge:"14 से 100 के बीच पूरी आयु दर्ज करें।", profileLabel:"प्रोफाइल जानकारी", separator:" · ", educationLabel:"शिक्षा: ", categoryLabel:"श्रेणी: ",
+    invalidAge:"14 से 100 के बीच पूरी आयु दर्ज करें।", profileLabel:"आवेदन से पहले की चेकलिस्ट", separator:" · ", educationLabel:"शिक्षा: ", categoryLabel:"श्रेणी: ", checklist:"आवेदन से पहले जाँचें: सही योग्यता और विषय; आयु की कट-ऑफ तारीख और लागू छूट; श्रेणी और प्रमाणपत्र; निवास/जिला शर्त; अनुभव और रजिस्ट्रेशन; जरूरी दस्तावेज; आवेदन का तरीका; अंतिम तारीख और समय। हर बिंदु मूल सरकारी नोटिस से मिलाएँ।
     verifiedRule:"नोटिस तभी दिखेगा जब उसके स्रोत और मुख्य शर्तों का पिछले 7 दिनों में सत्यापन हुआ हो।"
   }
 };
@@ -175,7 +175,7 @@ $("review").addEventListener("click", () => {
   $("answer").textContent = (!Number.isInteger(age) || age < 14 || age > 100)
     ? t.invalidAge
     : t.profileLabel + ": " + age + t.separator + t.categoryLabel + $("category").selectedOptions[0].textContent + t.separator +
-      t.educationLabel + $("education").selectedOptions[0].textContent + ". " + t.reviewOnly;
+      t.educationLabel + $("education").selectedOptions[0].textContent + ". " + t.checklist + " " + t.reviewOnly;
 });
 async function loadNotices() {
   loadFailed = false;
