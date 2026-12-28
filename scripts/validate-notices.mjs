@@ -9,7 +9,7 @@ const required = [
   "id", "type", "title_en", "department", "district", "location",
   "qualification", "ageRule", "reservationRule", "experienceRule",
   "employmentType", "pay", "applicationMethod",
-  "noticeDate", "verifiedOn", "deadline", "status",
+  "noticeDate", "verifiedOn", "status",
   "verified", "sourceVerified", "officialUrl"
 ];
 const isDate = value => {
@@ -35,13 +35,18 @@ for (const [index, notice] of notices.entries()) {
     throw new Error(`${label}: both verified and sourceVerified must be true after human review.`);
   }
   if (notice.status !== "open") throw new Error(`${label}: only open notices may be listed.`);
-  for (const key of ["noticeDate", "verifiedOn", "deadline"]) {
+  for (const key of ["noticeDate", "verifiedOn"]) {
     if (!isDate(notice[key])) throw new Error(`${label}: invalid ${key} date.`);
   }
   if (notice.noticeDate > notice.verifiedOn || notice.verifiedOn > today) {
     throw new Error(`${label}: notice/verification dates are inconsistent.`);
   }
-  if (notice.deadline < today) throw new Error(`${label}: deadline has passed; remove or close this notice.`);
+  if (notice.deadline === null || notice.deadline === undefined || notice.deadline === "") {
+    if (notice.type !== "scholarship" || notice.deadlineStatus !== "not-announced") throw new Error(`${label}: a valid deadline is required unless an official scholarship portal has not announced one.`);
+  } else {
+    if (!isDate(notice.deadline)) throw new Error(`${label}: invalid deadline date.`);
+    if (notice.deadline < today) throw new Error(`${label}: deadline has passed; remove or close this notice.`);
+  }
   const verifiedAt = new Date(notice.verifiedOn + "T00:00:00Z").getTime();
   if (now - verifiedAt > 7 * 86400000) {
     throw new Error(`${label}: verification is older than 7 days; re-check the official source.`);
