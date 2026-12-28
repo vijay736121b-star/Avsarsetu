@@ -467,5 +467,56 @@
       "दक्षिण दिनाजपुर",
       "फेलोशिप"
     ]
+  },
+  {
+    "id": "oasis-west-bengal-pre-post-matric-2026-27",
+    "type": "scholarship",
+    "title_en": "OASIS Scholarships 2026–27 – Pre-Matric & Post-Matric (SC / ST / OBC)",
+    "title_hi": "OASIS छात्रवृत्ति 2026–27 – प्री-मैट्रिक और पोस्ट-मैट्रिक (SC / ST / OBC)",
+    "department": "Backward Classes Welfare Department & Tribal Development Department, Government of West Bengal",
+    "district": "All North Bengal",
+    "eligibleDistricts": [
+      "Alipurduar",
+      "Jalpaiguri",
+      "Cooch Behar",
+      "Darjeeling",
+      "Kalimpong",
+      "Malda",
+      "Uttar Dinajpur",
+      "Dakshin Dinajpur"
+    ],
+    "location": "West Bengal; students must meet the relevant scheme, domicile, course, institution and income conditions.",
+    "qualification": "For eligible SC, ST and OBC students under the Pre-Matric and Post-Matric schemes listed on the official OASIS portal. Exact class/course, domicile, income ceiling, institution recognition, caste-certificate and other conditions vary by scheme; read the current official guidelines before applying.",
+    "ageRule": "No single age limit is stated here. Check the selected scheme's official guidelines.",
+    "reservationRule": "Scheme-specific eligibility for SC, ST and OBC applicants; this is a scholarship category, not a reserved job vacancy.",
+    "experienceRule": "Not applicable.",
+    "employmentType": "Government scholarship – not employment.",
+    "pay": "Scholarship amount varies by scheme, class/course and eligibility; check the official rate chart.",
+    "applicationMethod": "Online fresh application or renewal through the official OASIS portal. The portal lists 2026–27 applications as open and no closing date has been announced in the latest checked information. After locking the online form, follow the portal's instructions for printed-form and document submission. An unannounced deadline is not a guarantee that applications will remain open.",
+    "noticeDate": "2026-12-28",
+    "verifiedOn": "2026-12-28",
+    "deadline": null,
+    "deadlineStatus": "not-announced",
+    "status": "open",
+    "verified": true,
+    "sourceVerified": true,
+    "officialUrl": "https://oasis.wb.gov.in/",
+    "applicationUrl": "https://oasis.wb.gov.in/",
+    "searchKeywords": [
+      "oasis",
+      "scholarship",
+      "pre matric",
+      "post matric",
+      "sc scholarship",
+      "st scholarship",
+      "obc scholarship",
+      "student scholarship",
+      "छात्रवृत्ति",
+      "अनुसूचित जाति",
+      "अनुसूचित जनजाति",
+      "अन्य पिछड़ा वर्ग",
+      "प्री मैट्रिक",
+      "पोस्ट मैट्रिक"
+    ]
   }
 ]
