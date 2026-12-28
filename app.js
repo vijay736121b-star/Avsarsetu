@@ -17,7 +17,7 @@ const words = {
     noOpen:"No currently verified open opportunities", noMatch:"No opportunities match these filters.",
     noOpenText:"We only show notices with a checked official source, a valid deadline and a recent verification. Please use the official source directory below.",
     stale:"Some notices need re-verification and are temporarily hidden.",
-    loadError:"Opportunity data could not be loaded. Please retry when connected.", retry:"Retry loading", clearFilters:"Clear filters",
+    loadErrorTitle:"Unable to load opportunities", loadErrorText:"Please check your internet connection and try again. No listings are shown until the data loads successfully.", retry:"Retry loading", clearFilters:"Clear filters",
     profile:"Basic profile", reviewOnly:"This is not an eligibility verdict. Check every condition in the original notice.",
     invalidAge:"Enter a whole age between 14 and 100.", profileLabel:"Profile noted", separator:" · ", educationLabel:"Education: ", categoryLabel:"Category: ",
     verifiedRule:"A notice is shown only when its source and key details have been checked within the last 7 days."
@@ -31,7 +31,7 @@ const words = {
     noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं", noMatch:"इन फ़िल्टरों से मेल खाता कोई अवसर नहीं मिला।",
     noOpenText:"हम केवल वही नोटिस दिखाते हैं जिनका आधिकारिक स्रोत, सही अंतिम तारीख और हाल का सत्यापन उपलब्ध हो। नीचे दिए आधिकारिक स्रोत देखें।",
     stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
-    loadError:"अवसरों का डेटा लोड नहीं हुआ। इंटरनेट जुड़ने पर दोबारा प्रयास करें।", retry:"दोबारा लोड करें", clearFilters:"फ़िल्टर हटाएँ",
+    loadErrorTitle:"अवसरों की जानकारी लोड नहीं हो सकी", loadErrorText:"कृपया इंटरनेट कनेक्शन जाँचें और दोबारा प्रयास करें। डेटा सफलतापूर्वक लोड होने तक कोई सूची नहीं दिखाई जाएगी।", retry:"दोबारा लोड करें", clearFilters:"फ़िल्टर हटाएँ",
     profile:"बुनियादी प्रोफाइल", reviewOnly:"यह पात्रता का अंतिम निर्णय नहीं है। मूल नोटिस की हर शर्त जाँचें।",
     invalidAge:"14 से 100 के बीच पूरी आयु दर्ज करें।", profileLabel:"प्रोफाइल जानकारी", separator:" · ", educationLabel:"शिक्षा: ", categoryLabel:"श्रेणी: ",
     verifiedRule:"नोटिस तभी दिखेगा जब उसके स्रोत और मुख्य शर्तों का पिछले 7 दिनों में सत्यापन हुआ हो।"
@@ -145,8 +145,8 @@ function render() {
   $("empty").hidden = rows.length > 0;
   if (!rows.length) {
     const hasFilters = Boolean(query || district !== "all" || kind !== "all");
-    $("empty").querySelector("h3").textContent = loadFailed ? t.loadError : (hasFilters ? t.noMatch : t.noOpen);
-    $("empty").querySelector("p").textContent = staleCount ? t.stale : (hasFilters ? t.noMatch : t.noOpenText);
+    $("empty").querySelector("h3").textContent = loadFailed ? t.loadErrorTitle : (hasFilters ? t.noMatch : t.noOpen);
+    $("empty").querySelector("p").textContent = loadFailed ? t.loadErrorText : (staleCount ? t.stale : (hasFilters ? t.noMatch : t.noOpenText));
   }
   $("retry").hidden = !loadFailed;
   $("retry").textContent = t.retry;
