@@ -21,7 +21,8 @@ Do not publish a vacancy until every relevant item below has been checked agains
 ## Employment and application
 - [ ] Permanent, contractual, temporary, outsourced, project or walk-in status.
 - [ ] Pay, contract duration and work location.
-- [ ] Application method, fee (if any), required documents and official application link.
+- [ ] Application method, fee (if any), required documents and exact official application portal link.
+- [ ] Keep the original notice/PDF URL (`officialUrl`) separate from the application portal (`applicationUrl`). For online applications, both must be checked; never link to an agent or third-party form.
 
 ## Publication decision
 - [ ] Unknown terms are explicitly marked "Not specified in notice"; never guessed.
