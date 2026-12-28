@@ -11,8 +11,8 @@
     "verified": true,
     "sourceVerified": true,
     "officialUrl": "https://cdn.s3waas.gov.in/s3fccb60fb512d13df5083790d64c4d5dd/uploads/2026/12/17974107791977.pdf",
-    "applicationUrl": "https://wbhealth.gov.in/",
-    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final online application closes 31/12/2026 at 11:59 PM IST. No application fee.",
+    "applicationUrl": "https://hr.wbhealth.gov.in/ApplicantLogin/Index.aspx",
+    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final application closes 31/12/2026 at 11:59 PM IST. No application fee.",
     "experienceRule": "As stated in the official notice; see original notification.",
     "searchKeywords": [
       "job",
@@ -32,9 +32,11 @@
     "title_hi": "मेडिकल ऑफिसर – आयुष (MHT), पुरुष (RBSK)",
     "qualification": "BHMS / BAMS / BUMS degree from an institution recognised by the respective council; compulsory internship completed by application submission; registration certificate from the respective council. West Bengal permanent resident; Bengali reading, writing and speaking ability required.",
     "ageRule": "Not exceeding 40 years (as on 01/01/2026).",
-    "reservationRule": "10 posts: UR 5, SC 2, ST 1, OBC 1, EWS 1. SC/ST age relaxation up to 5 years; OBC (West Bengal) up to 3 years.",
+    "reservationRule": "10 posts: UR 5, SC 2, ST 1, OBC 1, EWS 1.",
     "employmentType": "Contractual – NHM / RBSK",
-    "pay": "₹32,000 per month"
+    "pay": "₹32,000 per month",
+    "applicationDeadline": "2026-12-31",
+    "documentVerificationDate": "2027-01-11"
   },
   {
     "department": "District Health & Family Welfare Samiti, Jalpaiguri",
@@ -48,8 +50,8 @@
     "verified": true,
     "sourceVerified": true,
     "officialUrl": "https://cdn.s3waas.gov.in/s3fccb60fb512d13df5083790d64c4d5dd/uploads/2026/12/17974107791977.pdf",
-    "applicationUrl": "https://wbhealth.gov.in/",
-    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final online application closes 31/12/2026 at 11:59 PM IST. No application fee.",
+    "applicationUrl": "https://hr.wbhealth.gov.in/ApplicantLogin/Index.aspx",
+    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final application closes 31/12/2026 at 11:59 PM IST. No application fee.",
     "experienceRule": "As stated in the official notice; see original notification.",
     "searchKeywords": [
       "job",
@@ -67,11 +69,13 @@
     "type": "job",
     "title_en": "Medical Officer – AYUSH (MHT), Female (RBSK)",
     "title_hi": "मेडिकल ऑफिसर – आयुष (MHT), महिला (RBSK)",
-    "qualification": "BHMS / BAMS / BUMS degree from an institution recognised by the respective council; compulsory internship completed by application submission; registration certificate from the respective council. West Bengal permanent resident; Bengali reading, writing and speaking ability required.",
+    "qualification": "BHMS / BAMS / BUMS degree from an institution recognised by the respective council; compulsory internship completed by application submission; registration certificate from the respective council. West Bengal permanent resident; Bengali reading, writing and speaking ability required. For BHMS, registration must be in Part-A of the West Bengal State Register or Part-I of the Central Register; graded BHMS is included.",
     "ageRule": "Not exceeding 40 years (as on 01/01/2026).",
-    "reservationRule": "11 posts: UR 5, SC 3, ST 1, OBC 1, EWS 1. SC/ST age relaxation up to 5 years; OBC (West Bengal) up to 3 years.",
+    "reservationRule": "11 posts: UR 5, SC 3, ST 1, OBC 1, EWS 1.",
     "employmentType": "Contractual – NHM / RBSK",
-    "pay": "₹32,000 per month"
+    "pay": "₹32,000 per month",
+    "applicationDeadline": "2026-12-31",
+    "documentVerificationDate": "2027-01-13"
   },
   {
     "department": "District Health & Family Welfare Samiti, Jalpaiguri",
@@ -85,8 +89,8 @@
     "verified": true,
     "sourceVerified": true,
     "officialUrl": "https://cdn.s3waas.gov.in/s3fccb60fb512d13df5083790d64c4d5dd/uploads/2026/12/17974107791977.pdf",
-    "applicationUrl": "https://wbhealth.gov.in/",
-    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final online application closes 31/12/2026 at 11:59 PM IST. No application fee.",
+    "applicationUrl": "https://hr.wbhealth.gov.in/ApplicantLogin/Index.aspx",
+    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final application closes 31/12/2026 at 11:59 PM IST. No application fee.",
     "experienceRule": "As stated in the official notice; see original notification.",
     "searchKeywords": [
       "job",
@@ -103,16 +107,18 @@
     "type": "job",
     "title_en": "Pharmacist (RBSK)",
     "title_hi": "फार्मासिस्ट (RBSK)",
-    "qualification": "Two-year D-Pharma (Allopathic) from an institute approved by PCI / AICTE; registration certificate issued by West Bengal Pharmacy Council. B-Pharma / M-Pharma receive preferential marks.",
-    "ageRule": "18–40 years (as on 01/01/2026).",
-    "reservationRule": "14 posts: UR 7, SC 3, ST 1, OBC 1, EWS 1, PwBD (UR) 1. SC/ST age relaxation up to 5 years; OBC (West Bengal) up to 3 years.",
+    "qualification": "Two-year Diploma in Pharmacy (D-Pharma, Allopathic) from an institution approved by PCI / AICTE; registration certificate issued by West Bengal Pharmacy Council. B-Pharma / M-Pharma from a PCI / AICTE-approved institution receive additional marks.",
+    "ageRule": "Minimum 18 years; maximum 40 years (as on 01/01/2026).",
+    "reservationRule": "14 posts: UR 7, SC 3, ST 1, OBC 1, EWS 1, PwBD (UR) 1.",
     "employmentType": "Contractual – NHM / RBSK",
-    "pay": "₹22,000 per month"
+    "pay": "₹22,000 per month",
+    "applicationDeadline": "2026-12-31",
+    "documentVerificationDate": "2027-01-14"
   },
   {
     "department": "District Health & Family Welfare Samiti, Jalpaiguri",
     "district": "Jalpaiguri",
-    "location": "Jalpaiguri Municipality and Dhupguri Municipality (NUHM Unit)",
+    "location": "Jalpaiguri Municipality / Dhupguri Municipality (NUHM Unit)",
     "noticeDate": "2026-12-15",
     "verifiedOn": "2026-12-28",
     "deadline": "2026-12-31",
@@ -121,8 +127,8 @@
     "verified": true,
     "sourceVerified": true,
     "officialUrl": "https://cdn.s3waas.gov.in/s3fccb60fb512d13df5083790d64c4d5dd/uploads/2026/12/17974107791977.pdf",
-    "applicationUrl": "https://wbhealth.gov.in/",
-    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final online application closes 31/12/2026 at 11:59 PM IST. No application fee.",
+    "applicationUrl": "https://hr.wbhealth.gov.in/ApplicantLogin/Index.aspx",
+    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final application closes 31/12/2026 at 11:59 PM IST. No application fee.",
     "experienceRule": "2 years post-qualification experience in health programme management.",
     "searchKeywords": [
       "job",
@@ -138,10 +144,12 @@
     "title_en": "Public Health Manager (NUHM)",
     "title_hi": "पब्लिक हेल्थ मैनेजर (NUHM)",
     "qualification": "One of: Graduation in Dental / Nursing; Master’s in Life Science or Economics; Graduation in Social Science with Master’s in Public Health / Community Health / Preventive & Social Medicine; or Graduation in any discipline with MBA in Human Resource / Health Care. Computer proficiency (MS Office and internet) required. Bengali proficiency and West Bengal permanent residence required.",
-    "ageRule": "21–40 years (as on 01/01/2026).",
-    "reservationRule": "2 posts: UR 1, SC 1. SC/ST age relaxation up to 5 years; OBC (West Bengal) up to 3 years.",
+    "ageRule": "Minimum 21 years; maximum 40 years (as on 01/01/2026).",
+    "reservationRule": "2 posts: UR 1, SC 1.",
     "employmentType": "Contractual – NUHM",
-    "pay": "₹35,000 per month"
+    "pay": "₹35,000 per month",
+    "applicationDeadline": "2026-12-31",
+    "documentVerificationDate": "2027-01-15"
   },
   {
     "department": "District Health & Family Welfare Samiti, Jalpaiguri",
@@ -155,8 +163,8 @@
     "verified": true,
     "sourceVerified": true,
     "officialUrl": "https://cdn.s3waas.gov.in/s3fccb60fb512d13df5083790d64c4d5dd/uploads/2026/12/17974107791977.pdf",
-    "applicationUrl": "https://wbhealth.gov.in/",
-    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final online application closes 31/12/2026 at 11:59 PM IST. No application fee.",
+    "applicationUrl": "https://hr.wbhealth.gov.in/ApplicantLogin/Index.aspx",
+    "applicationMethod": "Online only. Registration closes 30/12/2026 at 11:59 PM IST; final application closes 31/12/2026 at 11:59 PM IST. No application fee.",
     "experienceRule": "As stated in the official notice; see original notification.",
     "searchKeywords": [
       "job",
@@ -173,10 +181,12 @@
     "type": "job",
     "title_en": "Pharmacist (NUHM)",
     "title_hi": "फार्मासिस्ट (NUHM)",
-    "qualification": "Two-year D-Pharma (Allopathic) recognised by Government of West Bengal and registered as an 'A' category Pharmacist under West Bengal Pharmacy Council; Bengali proficiency and computer efficiency (MS Office and internet); West Bengal permanent resident. Higher qualifications receive weightage.",
-    "ageRule": "18–40 years (as on 01/01/2026).",
-    "reservationRule": "1 post: SC. SC/ST age relaxation up to 5 years; OBC (West Bengal) up to 3 years.",
+    "qualification": "Minimum two-year Diploma in Pharmacy (D-Pharma, Allopathic) recognised by Government of West Bengal and registration as an 'A' category Pharmacist under West Bengal Pharmacy Council. Bengali proficiency and computer efficiency (MS Office and internet) required; West Bengal permanent resident. Higher qualification receives weightage.",
+    "ageRule": "Minimum 18 years; maximum 40 years (as on 01/01/2026).",
+    "reservationRule": "1 post: SC.",
     "employmentType": "Contractual – NUHM",
-    "pay": "₹22,000 per month"
+    "pay": "₹22,000 per month",
+    "applicationDeadline": "2026-12-31",
+    "documentVerificationDate": "2027-01-15"
   }
 ]
