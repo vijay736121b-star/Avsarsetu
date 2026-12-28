@@ -9,7 +9,7 @@ try { lang = localStorage.getItem("avsarsetu-lang") || "en"; } catch (_) {}
 
 const words = {
   en: {
-    open:"Open", closing:"Closing soon", deadline:"Deadline", noticeDate:"Notice date",
+    open:"Open", closing:"Closing soon", deadline:"Deadline", noDeadline:"Deadline not announced", noticeDate:"Notice date",
     checked:"Last verified", employer:"Issuing authority", location:"Location",
     qualification:"Qualification", age:"Age rule", category:"Reservation",
     experience:"Experience", type:"Employment", pay:"Pay / stipend",
@@ -23,7 +23,7 @@ const words = {
     verifiedRule:"A notice is shown only when its source and key details have been checked within the last 7 days."
   },
   hi: {
-    open:"आवेदन चालू", closing:"अंतिम तारीख नजदीक", deadline:"अंतिम तारीख", noticeDate:"नोटिस की तारीख",
+    open:"आवेदन चालू", closing:"अंतिम तारीख नजदीक", deadline:"अंतिम तारीख", noDeadline:"अंतिम तारीख घोषित नहीं", noticeDate:"नोटिस की तारीख",
     checked:"अंतिम सत्यापन", employer:"जारी करने वाला विभाग", location:"कार्यस्थल",
     qualification:"योग्यता", age:"आयु की शर्त", category:"आरक्षण",
     experience:"अनुभव", type:"नियुक्ति का प्रकार", pay:"वेतन / वजीफा",
@@ -63,10 +63,12 @@ function safeOfficialUrl(value) {
 function isVerifiedNotice(n) {
   if (!n || n.verified !== true || n.sourceVerified !== true || n.status !== "open") return false;
   if (!ALLOWED_TYPES.has(n.type) || !n.id || !n.title_en || !n.department || !n.district) return false;
-  if (!validDate(n.noticeDate) || !validDate(n.verifiedOn) || !validDate(n.deadline)) return false;
+  if (!validDate(n.noticeDate) || !validDate(n.verifiedOn)) return false;
+  const hasDeadline = validDate(n.deadline);
+  if (!hasDeadline && !(n.type === "scholarship" && n.deadlineStatus === "not-announced")) return false;
   if (n.noticeDate > n.verifiedOn || n.verifiedOn > new Date().toISOString().slice(0,10)) return false;
   if (ageDays(n.verifiedOn) > MAX_VERIFICATION_AGE_DAYS) return false;
-  if (new Date(n.deadline + "T23:59:59") < new Date()) return false;
+  if (hasDeadline && new Date(n.deadline + "T23:59:59") < new Date()) return false;
   if (!safeOfficialUrl(n.officialUrl)) return false;
   if (n.type === "job" && (!n.employmentType || !n.applicationMethod || !n.qualification)) return false;
   return true;
@@ -105,13 +107,13 @@ function render() {
 
   const rows = notices.filter(n => {
     if (!isVerifiedNotice(n)) return false;
-    const deadline = new Date(n.deadline + "T23:59:59");
+    const deadline = validDate(n.deadline) ? new Date(n.deadline + "T23:59:59") : null;
     const haystack = [
       n.title_en, n.title_hi, n.department, n.district, n.qualification,
       n.employmentType, n.location, n.ageRule, n.experienceRule, n.pay,
       ...(Array.isArray(n.searchKeywords) ? n.searchKeywords : [])
     ].join(" ").toLowerCase();
-    return deadline >= today &&
+    return (!deadline || deadline >= today) &&
       (district === "all" || n.district === district) &&
       (kind === "all" || n.type === kind) &&
       (!query || haystack.includes(query));
@@ -119,8 +121,8 @@ function render() {
 
   $("count").textContent = rows.length;
   $("list").innerHTML = rows.map(n => {
-    const daysLeft = Math.ceil((new Date(n.deadline + "T23:59:59") - new Date()) / 86400000);
-    const status = daysLeft <= 7 ? t.closing : t.open;
+    const daysLeft = validDate(n.deadline) ? Math.ceil((new Date(n.deadline + "T23:59:59") - new Date()) / 86400000) : null;
+    const status = daysLeft === null ? t.noDeadline : (daysLeft <= 7 ? t.closing : t.open);
     const title = lang === "hi" ? (n.title_hi || n.title_en) : n.title_en;
     const fields = [
       [t.employer, n.department], [t.location, n.location || n.district],
@@ -136,7 +138,7 @@ function render() {
       <div class="notice-dates">
         <span><b>${safe(t.noticeDate)}:</b> ${safe(dateLabel(n.noticeDate))}</span>
         <span><b>${safe(t.checked)}:</b> ${safe(dateLabel(n.verifiedOn))}</span>
-        <span class="deadline"><b>${safe(t.deadline)}:</b> ${safe(dateLabel(n.deadline))}</span>
+        <span class="deadline"><b>${safe(t.deadline)}:</b> ${safe(validDate(n.deadline) ? dateLabel(n.deadline) : t.noDeadline)}</span>
       </div>
       <a class="official-link" href="${safe(safeOfficialUrl(n.officialUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.official)} ↗</a>
       ${safeOfficialUrl(n.applicationUrl) ? `<a class="official-link" href="${safe(safeOfficialUrl(n.applicationUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.applyPortal)} ↗</a>` : ""}
