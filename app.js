@@ -70,6 +70,7 @@ function isVerifiedNotice(n) {
   if (ageDays(n.verifiedOn) > MAX_VERIFICATION_AGE_DAYS) return false;
   if (hasDeadline && new Date(n.deadline + "T23:59:59") < new Date()) return false;
   if (!safeOfficialUrl(n.officialUrl)) return false;
+  if (typeof n.applicationMethod === "string" && /online/i.test(n.applicationMethod) && !safeOfficialUrl(n.applicationUrl)) return false;
   if (n.type === "job" && (!n.employmentType || !n.applicationMethod || !n.qualification)) return false;
   return true;
 }
@@ -133,7 +134,7 @@ function render() {
       [t.method, n.applicationMethod]
     ].filter(pair => pair[1]);
     return `<article class="card">
-      <div class="notice-top"><span class="notice-status ${daysLeft <= 7 ? "soon" : ""}">${safe(status)}</span><small>${safe(n.district)} · ${safe(n.type)}</small></div>
+      <div class="notice-top"><span class="notice-status ${daysLeft !== null && daysLeft <= 7 ? "soon" : ""}">${safe(status)}</span><small>${safe(n.district)} · ${safe(n.type)}</small></div>
       <h3>${safe(title)}</h3>
       <div class="notice-details">${fields.map(([label,value]) => `<p><b>${safe(label)}:</b> ${safe(value)}</p>`).join("")}</div>
       <div class="notice-dates">
