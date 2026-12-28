@@ -13,7 +13,7 @@ const words = {
     checked:"Last verified", employer:"Issuing authority", location:"Location",
     qualification:"Qualification", age:"Age rule", category:"Reservation",
     experience:"Experience", type:"Employment", pay:"Pay / stipend",
-    method:"How to apply", official:"Open official notice", expired:"Closed",
+    method:"How to apply", official:"Open original notice", applyPortal:"Open application portal", expired:"Closed",
     noOpen:"No currently verified open opportunities", noMatch:"No opportunities match these filters.",
     noOpenText:"We only show notices with a checked official source, a valid deadline and a recent verification. Please use the official source directory below.",
     stale:"Some notices need re-verification and are temporarily hidden.",
@@ -27,7 +27,7 @@ const words = {
     checked:"अंतिम सत्यापन", employer:"जारी करने वाला विभाग", location:"कार्यस्थल",
     qualification:"योग्यता", age:"आयु की शर्त", category:"आरक्षण",
     experience:"अनुभव", type:"नियुक्ति का प्रकार", pay:"वेतन / वजीफा",
-    method:"आवेदन का तरीका", official:"आधिकारिक नोटिस खोलें", expired:"बंद",
+    method:"आवेदन का तरीका", official:"मूल आधिकारिक नोटिस खोलें", applyPortal:"आवेदन पोर्टल खोलें", expired:"बंद",
     noOpen:"अभी कोई सत्यापित खुला अवसर उपलब्ध नहीं", noMatch:"इन फ़िल्टरों से मेल खाता कोई अवसर नहीं मिला।",
     noOpenText:"हम केवल वही नोटिस दिखाते हैं जिनका आधिकारिक स्रोत, सही अंतिम तारीख और हाल का सत्यापन उपलब्ध हो। नीचे दिए आधिकारिक स्रोत देखें।",
     stale:"कुछ नोटिसों का दोबारा सत्यापन जरूरी है, इसलिए उन्हें अस्थायी रूप से छिपाया गया है।",
@@ -108,7 +108,7 @@ function render() {
     const deadline = new Date(n.deadline + "T23:59:59");
     const haystack = [
       n.title_en, n.title_hi, n.department, n.district, n.qualification,
-      n.employmentType, n.location
+      n.employmentType, n.location, n.ageRule, n.experienceRule, n.pay
     ].join(" ").toLowerCase();
     return deadline >= today &&
       (district === "all" || n.district === district) &&
@@ -138,6 +138,7 @@ function render() {
         <span class="deadline"><b>${safe(t.deadline)}:</b> ${safe(dateLabel(n.deadline))}</span>
       </div>
       <a class="official-link" href="${safe(safeOfficialUrl(n.officialUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.official)} ↗</a>
+      ${safeOfficialUrl(n.applicationUrl) ? `<a class="official-link" href="${safe(safeOfficialUrl(n.applicationUrl))}" target="_blank" rel="noopener noreferrer">${safe(t.applyPortal)} ↗</a>` : ""}
     </article>`;
   }).join("");
 
@@ -145,7 +146,7 @@ function render() {
   if (!rows.length) {
     const hasFilters = Boolean(query || district !== "all" || kind !== "all");
     $("empty").querySelector("h3").textContent = loadFailed ? t.loadError : (hasFilters ? t.noMatch : t.noOpen);
-    $("empty").querySelector("p").textContent = staleCount ? t.stale : t.noOpenText;
+    $("empty").querySelector("p").textContent = staleCount ? t.stale : (hasFilters ? t.noMatch : t.noOpenText);
   }
   $("retry").hidden = !loadFailed;
   $("retry").textContent = t.retry;
