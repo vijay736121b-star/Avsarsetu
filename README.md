@@ -61,6 +61,14 @@ Allowed `type`: `job`, `scholarship`, `admission`.
 11. Recheck the original notice at least every 7 days. The app automatically hides notices whose verification is older than 7 days, whose deadline has passed, whose dates are malformed, or whose source is not HTTPS.
 12. Set status to `closed` or remove the listing when the notice closes, is withdrawn or is corrected.
 
+
+
+## Automated data validation
+- Run `node scripts/validate-opportunities.js` before publishing opportunity-data changes.
+- GitHub Actions runs the same validation on pushes and pull requests that change the opportunity data, validator or workflow.
+- The validator checks JSON structure, unique IDs, allowed opportunity types and districts, required bilingual fields, verification flags, dates, HTTPS source links, and online application URLs.
+- A successful automated check validates data structure and consistency only. It does not independently prove that a notice is genuine, still open, or that an applicant is eligible; a person must still read the original official notice and check the application portal.
+
 ## Important limitations
 - This is not an official government service and does not recruit.
 - The app does not automatically crawl government websites or send alerts.
