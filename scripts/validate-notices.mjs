@@ -48,7 +48,17 @@ for (const [index, notice] of notices.entries()) {
   }
   let url;
   try { url = new URL(notice.officialUrl); } catch { throw new Error(`${label}: officialUrl is invalid.`); }
-  if (url.protocol !== "https:") throw new Error(`${label}: officialUrl must use HTTPS.`);
+  if (url.protocol !== "https:" || url.username || url.password || !url.hostname.includes(".")) throw new Error(`${label}: officialUrl must be a valid public HTTPS URL without embedded credentials.`);
+  if (notice.applicationUrl) {
+    let applyUrl;
+    try { applyUrl = new URL(notice.applicationUrl); } catch { throw new Error(`${label}: applicationUrl is invalid.`); }
+    if (applyUrl.protocol !== "https:" || applyUrl.username || applyUrl.password || !applyUrl.hostname.includes(".")) {
+      throw new Error(`${label}: applicationUrl must be a valid public HTTPS URL without embedded credentials.`);
+    }
+  }
+  if (notice.type === "job" && /online/i.test(notice.applicationMethod) && !notice.applicationUrl) {
+    throw new Error(`${label}: online applications must include the separately verified applicationUrl.`);
+  }
   if (notice.type === "job") {
     for (const key of ["ageRule", "reservationRule", "qualification", "experienceRule",
       "employmentType", "pay", "applicationMethod", "location"]) {
